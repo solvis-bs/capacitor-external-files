@@ -3,10 +3,8 @@ package de.solvis.plugins.capacitor_external_files;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
-
 import androidx.activity.result.ActivityResult;
 import androidx.documentfile.provider.DocumentFile;
-
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Logger;
 import com.getcapacitor.Plugin;
@@ -14,14 +12,12 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.Charset;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 @CapacitorPlugin(name = "ExternalFiles")
 public class ExternalFilesPlugin extends Plugin {
@@ -42,10 +38,11 @@ public class ExternalFilesPlugin extends Plugin {
     public void dirChooser(PluginCall call) {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         intent.addFlags(
-            Intent.FLAG_GRANT_READ_URI_PERMISSION
-            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
-            | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+            Intent.FLAG_GRANT_READ_URI_PERMISSION |
+                Intent.FLAG_GRANT_WRITE_URI_PERMISSION |
+                Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION |
+                Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
+        );
         startActivityForResult(call, intent, "dirChooserResult");
     }
 
@@ -110,9 +107,9 @@ public class ExternalFilesPlugin extends Plugin {
             JSObject ret = new JSObject();
             ret.put("file", jsonObject);
             call.resolve(ret);
-        } catch (FileNotFoundException  e) {
+        } catch (FileNotFoundException e) {
             call.reject(e.getMessage(), NotFoundErrCode, e);
-        } catch ( JSONException e) {
+        } catch (JSONException e) {
             call.reject(e.getMessage(), e);
         }
     }
@@ -289,13 +286,15 @@ public class ExternalFilesPlugin extends Plugin {
         if (resultCode == Activity.RESULT_OK) {
             Intent intent = result.getData();
             if (intent != null) {
-                getContext().getContentResolver().takePersistableUriPermission(
-                     intent.getData(),
-                     (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-                );
+                getContext()
+                    .getContentResolver()
+                    .takePersistableUriPermission(
+                        intent.getData(),
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    );
 
                 DocumentFile externalFile = DocumentFile.fromTreeUri(getContext(), intent.getData());
-                if(externalFile == null) return;
+                if (externalFile == null) return;
                 Uri uri = externalFile.getUri();
                 JSObject ret = new JSObject();
                 ret.put("root", uri.toString());

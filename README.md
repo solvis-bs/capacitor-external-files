@@ -154,7 +154,7 @@ copyAssetDir(options: { assetPath: string; root: string; path: string; }) => any
 | ---------------------- | ---------------------------------- |
 | **`path`**             | <code>string</code>                |
 | **`name`**             | <code>string</code>                |
-| **`kind`**             | <code>"file" \| "directory"</code> |
+| **`kind`**             | <code>'file' \| 'directory'</code> |
 | **`modificationDate`** | <code>number</code>                |
 
 

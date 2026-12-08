@@ -21,14 +21,8 @@ export enum ErrorCodes {
 
 export interface ExternalFilesPlugin {
   dirChooser(): Promise<{ root: string }>;
-  readDir(options: {
-    root: string;
-    path: string;
-  }): Promise<{ files: ExtFileEntry[] }>;
-  getFileEntry(options: {
-    root: string;
-    path: string;
-  }): Promise<{ file: ExtFileEntry }>;
+  readDir(options: { root: string; path: string }): Promise<{ files: ExtFileEntry[] }>;
+  getFileEntry(options: { root: string; path: string }): Promise<{ file: ExtFileEntry }>;
   readFile(options: {
     root: string;
     path: string;
@@ -57,9 +51,5 @@ export interface ExternalFilesPlugin {
      */
     encoding?: Encoding;
   }): Promise<void>;
-  copyAssetDir(options: {
-    assetPath: string;
-    root: string;
-    path: string;
-  }): Promise<void>;
+  copyAssetDir(options: { assetPath: string; root: string; path: string }): Promise<void>;
 }

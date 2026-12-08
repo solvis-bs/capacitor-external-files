@@ -6,13 +6,7 @@ import android.content.res.AssetManager;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Base64;
-
 import androidx.documentfile.provider.DocumentFile;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -24,15 +18,19 @@ import java.io.OutputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 class ExternalFilesEntry {
+
     public DocumentFile fileEntry;
     public String root;
     public String path;
 
-    ExternalFilesEntry(DocumentFile fileEntry, String root, String path){
+    ExternalFilesEntry(DocumentFile fileEntry, String root, String path) {
         this.fileEntry = fileEntry;
-        this.root =root;
+        this.root = root;
         this.path = path;
     }
 }
@@ -75,7 +73,7 @@ public class ExternalFiles {
         for (DocumentFile sourceFile : sourceDir.fileEntry.listFiles()) {
             long lastModified = sourceFile.lastModified();
             String sourceFileName = sourceFile.getName();
-            String path = (sourceDir.path.equals("")) ? sourceFileName : sourceDir.path + "/" + sourceFileName;
+            String path = sourceDir.path.equals("") ? sourceFileName : sourceDir.path + "/" + sourceFileName;
             String kind = sourceFile.isFile() ? "file" : "directory";
 
             JSONObject jsonObject = new JSONObject();
@@ -120,7 +118,7 @@ public class ExternalFiles {
         String[] parts = path.split("/");
 
         for (String part : parts) {
-            if(part.isEmpty()) continue;
+            if (part.isEmpty()) continue;
             DocumentFile existingFileEntry = fileEntry.findFile(part);
 
             if (existingFileEntry != null) {
@@ -243,7 +241,7 @@ public class ExternalFiles {
         copyInputToOutputStream(is, os);
     }
 
-    private  String readFileAsString(InputStream is, String encoding) throws IOException {
+    private String readFileAsString(InputStream is, String encoding) throws IOException {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
         byte[] buffer = new byte[1024];
